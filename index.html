@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Gedara - Your Online Store</title>
+    <style>
+        /* ==========================================
+           CSS RESET AND BASE STYLES
+           ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Color Palette - Warm and inviting */
+            --primary-color: #2c5f2d;        /* Deep green */
+            --secondary-color: #97bc62;      /* Light green */
+            --accent-color: #d4a574;         /* Warm brown/gold */
+            --text-dark: #333333;
+            --text-light: #666666;
+            --bg-light: #f9f9f9;
+            --white: #ffffff;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+            --shadow-hover: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        /* ==========================================
+           NAVIGATION STYLES
+           ========================================== */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #1e4220);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: "🏠";
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Cart badge styling */
+        .cart-link {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .cart-badge {
+            background-color: var(--accent-color);
+            color: var(--white);
+            font-size: 0.75rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 50%;
+            min-width: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Mobile menu toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ==========================================
+           HERO BANNER SECTION
+           ========================================== */
+        .hero {
+            background: linear-gradient(rgba(44, 95, 45, 0.8), rgba(44, 95, 45, 0.8)),
+                        url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200') center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.95;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 165, 116, 0.4);
+        }
+
+        /* ==========================================
+           SECTION STYLES
+           ========================================== */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: none; /* Hidden by default, shown via JS */
+        }
+
+        section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        /* ==========================================
+           PRODUCT GRID STYLES
+           ========================================== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background-color: #f0f0f0;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .product-price .currency {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            margin-top: auto;
+        }
+
+        .btn-add-cart:hover {
+            background-color: var(--primary-color);
+        }
+
+        .btn-add-cart:active {
+            transform: scale(0.98);
+        }
+
+        /* ==========================================
+           PRODUCT DETAILS MODAL
+           ========================================== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 16px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0,0,0,0.1);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: rgba(0,0,0,0.2);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-price {
+            font-size: 2rem;
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .modal-description {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* ==========================================
+           CART STYLES
+           ========================================== */
+        .cart-container {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+        }
+
+        .cart-empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: #f0f0f0;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .btn-remove {
+            background-color: #ff6b6b;
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+        }
+
+        .btn-remove:hover {
+            background-color: #ff5252;
+        }
+
+        .cart-summary {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--primary-color);
+            text-align: right;
+        }
+
+        .cart-total {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .cart-total-amount {
+            color: var(--accent-color);
+            font-size: 2rem;
+        }
+
+        .btn-checkout {
+            margin-top: 1rem;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-checkout:hover {
+            background-color: #1e4220;
+        }
+
+        /* ==========================================
+           CONTACT FORM STYLES
+           ========================================== */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #1e4220;
+        }
+
+        /* ==========================================
+           NOTIFICATION TOAST
+           ========================================== */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-hover);
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 3000;
+            animation: slideInRight 0.3s;
+        }
+
+        .toast.show {
+            display: flex;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* ==========================================
+           FOOTER STYLES
+           ========================================== */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* ==========================================
+           RESPONSIVE DESIGN
+           ========================================== */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 1rem;
+                padding-top: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+
+            .toast {
+                left: 1rem;
+                right: 1rem;
+                bottom: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ==========================================
+         HEADER & NAVIGATION
+         ========================================== -->
+    <header>
+        <nav>
+            <a href="#" class="logo" onclick="showSection('home')">Online Gedara</a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="showSection('home')">Home</a></li>
+                <li><a href="#" onclick="showSection('products')">Products</a></li>
+                <li>
+                    <a href="#" class="cart-link" onclick="showSection('cart')">
+                        Cart
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </a>
+                </li>
+                <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ==========================================
+         HOME SECTION (Hero + Featured Products)
+         ========================================== -->
+    <section id="home" class="active">
+        <div class="hero">
+            <h1>Welcome to Online Gedara</h1>
+            <p>Discover amazing products for your home and lifestyle. Quality meets affordability in every item we offer.</p>
+            <a href="#" class="btn-primary" onclick="showSection('products')">Shop Now</a>
+        </div>
+
+        <div style="max-width: 1200px; margin: 0 auto; padding: 3rem 2rem;">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="products-grid" id="featuredProducts">
+                <!-- Featured products will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PRODUCTS SECTION (All Products)
+         ========================================== -->
+    <section id="products">
+        <h2 class="section-title">All Products</h2>
+        <div class="products-grid" id="allProducts">
+            <!-- All products will be loaded here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CART SECTION
+         ========================================== -->
+    <section id="cart">
+        <h2 class="section-title">Shopping Cart</h2>
+        <div class="cart-container" id="cartContainer">
+            <div class="cart-empty">
+                <div class="cart-empty-icon">🛒</div>
+                <p>Your cart is empty</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">Add some products to get started!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CONTACT SECTION
+         ========================================== -->
+    <section id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <form class="contact-form" onsubmit="handleContactSubmit(event)">
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" required placeholder="Enter your name">
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required placeholder="How can we help you?"></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Send Message</button>
+        </form>
+    </section>
+
+    <!-- ==========================================
+         PRODUCT DETAILS MODAL
+         ========================================== -->
+    <div class="modal-overlay" id="productModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <img src="" alt="" class="modal-image" id="modalImage">
+            <div class="modal-body">
+                <h3 class="modal-title" id="modalTitle"></h3>
+                <div class="modal-price" id="modalPrice"></div>
+                <p class="modal-description" id="modalDescription"></p>
+                <div class="modal-actions">
+                    <button class="btn-secondary" onclick="closeModal()">Continue Shopping</button>
+                    <button class="btn-primary" id="modalAddToCart" onclick="">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         NOTIFICATION TOAST
+         ========================================== -->
+    <div class="toast" id="toast">
+        <span>✓</span>
+        <span id="toastMessage">Added to cart!</span>
+    </div>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer>
+        <p>&copy; 2024 Online Gedara. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8; font-size: 0.9rem;">Your trusted online store</p>
+    </footer>
+
+    <!-- ==========================================
+         JAVASCRIPT LOGIC
+         ========================================== -->
+    <script>
+        // ==========================================
+        // PRODUCT DATA
+        // ==========================================
+        // Array of sample products with details
+        const products = [
+            {
+                id: 1,
+                name: "Handwoven Basket",
+                price: 1250,
+                image: "https://images.unsplash.com/photo-1595408076683-5d0c523c0389?w=400",
+                description: "Beautiful handwoven basket made from sustainable materials. Perfect for home storage or as a decorative piece. Features intricate traditional patterns and durable construction.",
+                featured: true
+            },
+            {
+                id: 2,
+                name: "Clay Cooking Pot",
+                price: 890,
+                image: "https://images.unsplash.com/photo-1567225591450-06036b3392a6?w=400",
+                description: "Traditional clay pot for authentic cooking experience. Enhances flavor of curries and rice dishes. Natural, eco-friendly, and retains heat perfectly.",
+                featured: true
+            },
+            {
+                id: 3,
+                name: "Wooden Spice Box",
+                price: 650,
+                image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400",
+                description: "Elegant wooden spice box with 7 compartments and a small spoon. Keeps your spices fresh and organized. Made from high-quality teak wood.",
+                featured: true
+            },
+            {
+                id: 4,
+                name: "Coconut Oil (1L)",
+                price: 450,
+                image: "https://images.unsplash.com/photo-1620916297397-a4a5402a3c6c?w=400",
+                description: "Pure cold-pressed coconut oil. Perfect for cooking, hair care, and skin moisturizing. 100% organic and chemical-free.",
+                featured: false
+            },
+            {
+                id: 5,
+                name: "Bamboo Chair",
+                price: 3500,
+                image: "https://images.unsplash.com/photo-1503602642458-232111445657?w=400",
+                description: "Stylish bamboo chair with comfortable cushion. Lightweight yet sturdy, perfect for indoor or outdoor use. Sustainable furniture choice.",
+                featured: true
+            },
+            {
+                id: 6,
+                name: "Traditional Wall Art",
+                price: 1800,
+                image: "https://images.unsplash.com/photo-1513519245088-0e12902e35a6?w=400",
+                description: "Hand-painted traditional wall art depicting village life. Adds cultural charm to any room. Comes ready to hang with mounting hardware.",
+                featured: false
+            },
+            {
+                id: 7,
+                name: "Organic Rice (5kg)",
+                price: 1200,
+                image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400",
+                description: "Premium quality organic rice grown without pesticides. Aromatic and fluffy when cooked. Direct from local farmers.",
+                featured: false
+            },
+            {
+                id: 8,
+                name: "Brass Lamp",
+                price: 2200,
+                image: "https://images.unsplash.com/photo-1567225591450-06036b3392a6?w=400",
+                description: "Traditional brass oil lamp (pahana) with intricate carvings. Creates warm, ambient lighting. Perfect for religious ceremonies or home decor.",
+                featured: false
+            }
+        ];
+
+        // ==========================================
+        // SHOPPING CART STATE
+        // ==========================================
+        // Array to store cart items, loaded from localStorage if available
+        let cart = JSON.parse(localStorage.getItem('gedaraCart')) || [];
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+        // Run when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            renderFeaturedProducts();
+            renderAllProducts();
+            updateCartUI();
+        });
+
+        // ==========================================
+        // NAVIGATION FUNCTIONS
+        // ==========================================
+        
+        // Show/hide mobile menu on small screens
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Switch between different page sections
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.add('active');
+            
+            // Close mobile menu if open
+            document.getElementById('navLinks').classList.remove('active');
+            
+            // Update cart display if cart section selected
+            if (sectionName === 'cart') {
+                renderCart();
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // ==========================================
+        // PRODUCT RENDERING FUNCTIONS
+        // ==========================================
+        
+        // Create HTML for a single product card
+        function createProductCard(product) {
+            return `
+                <div class="product-card">
+                    <img src="${product.image}" alt="${product.name}" class="product-image" 
+                         onerror="this.src='https://via.placeholder.com/400x300?text=Product+Image'">
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <div class="product-price">
+                            <span class="currency">LKR</span> ${product.price.toLocaleString()}
+                        </div>
+                        <button class="btn-add-cart" onclick="addToCart(${product.id})">
+                            Add to Cart
+                        </button>
+                        <button class="btn-secondary" style="margin-top: 0.5rem; width: 100%;" 
+                                onclick="showProductDetails(${product.id})">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Display featured products on homepage
+        function renderFeaturedProducts() {
+            const featuredContainer = document.getElementById('featuredProducts');
+            const featuredProducts = products.filter(p => p.featured);
+            featuredContainer.innerHTML = featuredProducts.map(createProductCard).join('');
+        }
+
+        // Display all products on products page
+        function renderAllProducts() {
+            const allProductsContainer = document.getElementById('allProducts');
+            allProductsContainer.innerHTML = products.map(createProductCard).join('');
+        }
+
+        // ==========================================
+        // PRODUCT DETAILS MODAL
+        // ==========================================
+        
+        // Show product details in modal popup
+        function showProductDetails(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            // Populate modal content
+            document.getElementById('modalImage').src = product.image;
+            document.getElementById('modalTitle').textContent = product.name;
+            document.getElementById('modalPrice').innerHTML = `<span class="currency">LKR</span> ${product.price.toLocaleString()}`;
+            document.getElementById('modalDescription').textContent = product.description;
+            
+            // Set up add to cart button in modal
+            const addBtn = document.getElementById('modalAddToCart');
+            addBtn.onclick = function() {
+                addToCart(product.id);
+                closeModal();
+            };
+
+            // Show modal
+            document.getElementById('productModal').classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        // Close the product details modal
+        function closeModal(event) {
+            if (event && event.target !== event.currentTarget && event.type === 'click') return;
+            
+            document.getElementById('productModal').classList.remove('active');
+            document.body.style.overflow = ''; // Restore scrolling
+        }
+
+        // ==========================================
+        // CART FUNCTIONS
+        // ==========================================
+        
+        // Add product to shopping cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            // Check if product already in cart
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+
+            // Save to localStorage and update UI
+            saveCart();
+            updateCartUI();
+            showToast(`${product.name} added to cart!`);
+        }
+
+        // Remove item from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+            renderCart();
+            updateCartUI();
+            showToast('Item removed from cart');
+        }
+
+        // Change quantity of item in cart
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (!item) return;
+
+            item.quantity += change;
+            
+            if (item.quantity <= 0) {
+                removeFromCart(productId);
+                return;
+            }
+
+            saveCart();
+            renderCart();
+            updateCartUI();
+        }
+
+        // Save cart to localStorage for persistence
+        function saveCart() {
+            localStorage.setItem('gedaraCart', JSON.stringify(cart));
+        }
+
+        // Update cart badge and icon
+        function updateCartUI() {
+            const badge = document.getElementById('cartBadge');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            badge.textContent = totalItems;
+            badge.style.display = totalItems > 0 ? 'block' : 'none';
+        }
+
+        // Render cart contents on cart page
+        function renderCart() {
+            const container = document.getElementById('cartContainer');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="cart-empty">
+                        <div class="cart-empty-icon">🛒</div>
+                        <p>Your cart is empty</p>
+                        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Add some products to get started!</p>
+                        <button class="btn-primary" style="margin-top: 1rem;" onclick="showSection('products')">
+                            Browse Products
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                html += `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-image"
+                             onerror="this.src='https://via.placeholder.com/100?text=Product'">
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">LKR ${item.price.toLocaleString()}</div>
+                            <div class="cart-item-quantity">
+                                <button onclick="updateQuantity(${item.id}, -1)" style="padding: 0.2rem 0.5rem; border: 1px solid #ddd; background: white; cursor: pointer; border-radius: 4px;">-</button>
+                                <span>Qty: ${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)" style="padding: 0.2rem 0.5rem; border: 1px solid #ddd; background: white; cursor: pointer; border-radius: 4px;">+</button>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-weight: bold; color: var(--primary-color); margin-bottom: 0.5rem;">
+                                LKR ${itemTotal.toLocaleString()}
+                            </div>
+                            <button class="btn-remove" onclick="removeFromCart(${item.id})">
+                                Remove
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `
+                <div class="cart-summary">
+                    <div class="cart-total">
+                        Total: <span class="cart-total-amount">LKR ${total.toLocaleString()}</span>
+                    </div>
+                    <button class="btn-checkout" onclick="checkout()">
+                        Proceed to Checkout
+                    </button>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        // ==========================================
+        // CHECKOUT & NOTIFICATIONS
+        // ==========================================
+        
+        // Handle checkout button click
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Your cart is empty!');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            alert(`Thank you for your order!\n\nTotal: LKR ${total.toLocaleString()}\n\nThis is a demo checkout. In a real store, this would proceed to payment.`);
+            
+            // Clear cart after successful checkout
+            cart = [];
+            saveCart();
+            updateCartUI();
+            renderCart();
+            showToast('Order placed successfully!');
+        }
+
+        // Show notification toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // ==========================================
+        // CONTACT FORM HANDLING
+        // ==========================================
+        
+        // Handle contact form submission
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // Simulate form submission
+            alert(`Thank you ${name}!\n\nWe have received your message and will contact you at ${email} soon.`);
+            
+            // Reset form
+            event.target.reset();
+            showToast('Message sent successfully!');
+        }
+
+        // ==========================================
+        // KEYBOARD NAVIGATION
+        // ==========================================
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
